@@ -29,18 +29,26 @@ export default class ModuleInstance extends InstanceBase {
 				this.sendAuthToken()
 			}
 		})
-		this.socket.addEventListener('message', (event) => {
-			const decoded = JSON.parse(event.data)
-			if (decoded?.messageType === 'AuthenticationTokenResponse'){ //if the response type is an authentication token
+		this.socket.addEventListener("message", (event) => {
+			let decoded
+			try {
+				console.log(event.data)
+			} catch (err) {
+				// If its a JSON error, we log it and we return, so we don't continue on
+				console.error('socket message event failed to decode', err, '\nData was:', event.data)
+				return
+			}
+
+			if (decoded?.messageTypemessageType === 'AuthenticationTokenResponse') { //if the response type is an authentication token
 				const authToken = decoded.data.authenticationToken
 				console.log('Authentication token is: ', authToken)
 				this.config.AuthenticationToken = authToken
 				this.saveConfig(this.config)
 			}
-		    else {
-				console.log(JSON.parse(event.data))
+			else {
+				//console.warn('Unknown messageType or payload found. decoded:', decoded)
 			}
-		});
+		})
 	}
 	// When module gets deleted
 	async destroy() {

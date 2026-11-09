@@ -10,11 +10,13 @@ export function UpdateActions(self) {
 				const data = {
 					"apiName": "VTubeStudioPublicAPI",
 					"apiVersion": "1.0",
-					"requestID": "SomeID1",
+					"requestID": "SomeID",
 					"messageType": "HotkeysInCurrentModelRequest",
-					//"data": { "modelID": "skylervtuber", "live2DItemFileName": "Optional_Live2DItemFileName" }
+					//"data": {
+					//	"modelID": "Optional_UniqueIDOfModel",
+					//	"live2DItemFileName": "Optional_Live2DItemFileName"
+					//}
 				}
-
 				self.socket.send(JSON.stringify(data))
 			},
 		},
